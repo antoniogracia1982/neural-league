@@ -1,0 +1,5 @@
+numpy>=1.26,<3
+requests>=2.31,<3
+fastapi>=0.110,<1
+uvicorn>=0.25,<1
+python-dotenv>=1,<2
