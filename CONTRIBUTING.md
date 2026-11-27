@@ -1,21 +1,29 @@
-# Colaboración
+# Contributing
 
-## Reportar problemas
+Thank you for your interest in improving Neural League.
 
-Abre una incidencia con versión, sistema operativo, pasos reproducibles, resultado esperado y resultado observado. Oculta cualquier credencial, dato personal o base local.
+## Reporting bugs
 
-## Proponer cambios
+Open an issue with the application version, operating system, reproducible steps, expected behavior, and actual behavior. Include a minimal, sanitized log or sample where useful. Never include credentials, personally identifying information, live account details, or local databases.
 
-Mantén separados los cambios funcionales, optimizaciones de rendimiento y modificaciones metodológicas. Para cambios de cálculo o simulación, adjunta pruebas deterministas que comparen resultados antes y después.
+## Proposing changes
 
-## Pruebas
+Keep functional changes, performance improvements, and research-methodology changes separate whenever practical. For mathematical, simulation, or data-processing changes, include deterministic tests that compare behavior before and after the change.
 
-```bash
+## Local tests
+
+~~~bash
 python -m pip install -r requirements.txt
 python -m pip install pytest
 python -m pytest -q tests
-```
+~~~
 
-Las contribuciones deben conservar la separación temporal del laboratorio y no permitir la consulta de datos futuros desde entrenamiento o selección.
+Contributions must preserve the laboratory's chronological information boundaries. No training, selection, or portfolio action may access market outcomes that occur after the active virtual timestamp.
 
-El titular del repositorio debe definir los permisos de reutilización antes de aceptar contribuciones externas.
+## Research integrity
+
+Explain changes to transaction-cost assumptions, backtest windows, candidate-selection rules, model evaluation, and risk constraints. Do not describe simulated returns as verified live trading performance.
+
+## License and intellectual property
+
+The repository currently has **no open-source license**. Please contact the maintainer before contributing code or assuming rights to reuse, modify, or redistribute the project. An explicit contribution and licensing policy should be established before accepting external code contributions.

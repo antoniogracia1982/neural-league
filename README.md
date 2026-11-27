@@ -1,110 +1,117 @@
 # Neural League
 
-**Neural League 1.0.0** es una plataforma local de investigación cuantitativa para BTC/USDC. Integra generación y evaluación de estrategias, reproducción histórica cronológica, simulación PAPER, análisis de correlación y gestión experimental de carteras.
+**Neural League 1.0.0** is a locally hosted quantitative research platform for BTC/USDC. It combines experimental strategy generation, machine-learning-based evaluation, chronological historical replay, paper trading, correlation analysis, and portfolio management simulations.
 
-> **Estado:** software de investigación. Ninguna estrategia, predicción o resultado simulado constituye una garantía de rentabilidad ni una recomendación de inversión. El proyecto **no envía órdenes reales a Binance**.
+> **Research software — not a trading signal service.** Results, forecasts, backtests, and simulated returns are not investment advice or evidence of future profitability. The project does **not** place live orders on Binance.
 
-## Capacidades
+## Overview
 
-| Área | Funcionalidad |
+| Area | Capabilities |
 | --- | --- |
-| Investigación | Tres familias de modelos: políticas PPO, indicadores paramétricos evolucionados y fórmulas simbólicas generadas mediante programación genética. |
-| Laboratorio | Replay cronológico de velas históricas de Binance con un reloj virtual y restricciones de información futura. |
-| Evaluación | TRAIN, OOS, robustez multi-tramo, predicción de resultados posteriores y resolución de etiquetas contrafactuales. |
-| Cartera | Clasificación TOP/SHADOW, análisis de correlación, rotaciones y límites operativos. |
-| Análisis | Equity, drawdown, diagnósticos de ranking predictivo y comparación con referencias de selección. |
-| Operación | Modos Demo Sintético, Binance PAPER y Laboratorio; almacenamiento local SQLite. |
+| Strategy research | Three candidate families: PPO neural policies, evolved parametric indicators, and symbolic mathematical expressions generated through genetic programming. |
+| Historical laboratory | Chronological replay of Binance candles under a virtual clock, with restrictions on future-data access. |
+| Evaluation | Training (TRAIN), out-of-sample checks (OOS), multi-segment robustness tests, prospective outcome predictions, and delayed counterfactual labels. |
+| Portfolio simulation | TOP/SHADOW candidate pools, portfolio correlation analysis, rotation rules, and simulated risk limits. |
+| Diagnostics | Equity and drawdown charts, selection and ranking diagnostics, family-level comparisons, and research performance monitoring. |
+| Operating modes | Synthetic Demo, Binance Paper, and Historical Laboratory; local SQLite persistence. |
 
-## Requisitos
+Neural League is an experimental platform. Its filtering, model selection, and portfolio policies require independent validation before any real-world deployment.
 
-- Python **3.11 o posterior**.
-- Windows, Linux o macOS.
-- Conexión a internet para instalar dependencias y descargar velas históricas.
-- No requiere credenciales de trading para la simulación con datos públicos de Binance.
+## Requirements
 
-## Inicio rápido
+- Python **3.11 or later**
+- Windows, Linux, or macOS
+- Internet access to install dependencies and retrieve public market data
+- No exchange trading credentials required for the public-data research and paper-trading workflows
 
-**Windows:** extrae el proyecto y ejecuta `iniciar_windows.bat`. Para usar el puerto alternativo, ejecuta `iniciar_windows_8502.bat`.
+## Getting started
+
+**Windows:** extract or clone the repository, then run `iniciar_windows.bat`. If port 8501 is already occupied, use `iniciar_windows_8502.bat` instead.
 
 **Linux / macOS:**
 
-```bash
+~~~bash
 chmod +x iniciar_linux_mac.sh
 ./iniciar_linux_mac.sh
-```
+~~~
 
-Después abre `http://127.0.0.1:8501` (o `:8502` para el iniciador alternativo). El primer inicio crea el entorno virtual e instala dependencias.
+Open **http://127.0.0.1:8501** (or **http://127.0.0.1:8502** for the alternate Windows launcher).
 
-**Configuración manual:**
+The launch scripts set up a local Python environment and install required dependencies when necessary.
 
-```bash
+**Manual setup:**
+
+~~~bash
 python -m venv .venv
-# Activa el entorno virtual según tu sistema
+# Activate .venv using the command appropriate for your operating system.
 python -m pip install -r requirements.txt
 python app.py
-```
+~~~
 
-Copia `.env.example` a `.env` si quieres modificar los parámetros locales. Los ajustes científicos del laboratorio también se configuran desde su panel antes de iniciar un experimento.
+For custom local settings, copy `.env.example` to `.env` and adjust it as needed. Configure the laboratory's research parameters from its dashboard **before** beginning an experiment.
 
-## Cómo realizar un experimento
+## Running a research experiment
 
-1. Selecciona **Binance Laboratorio**.
-2. Elige temporalidad y volumen histórico disponible para el instrumento.
-3. Configura TRAIN, OOS, robustez, horizonte futuro, holdout y las fracciones de las tres familias.
-4. Guarda la configuración y comienza el replay.
-5. Analiza resultados prospectivos, calidad de las selecciones, correlaciones y riesgo agregado.
-6. Examina el **holdout final sin reajustarlo repetidamente**; contrasta después con PAPER prospectivo.
+1. Select **Binance Laboratory** in the application (the current interface may display the Spanish label *Binance Laboratorio*).
+2. Choose the candle interval and the amount of historical data available for the instrument.
+3. Configure TRAIN, OOS, robustness windows, future evaluation horizon, final holdout, and strategy-family proportions.
+4. Save the configuration and start chronological replay.
+5. Review prospective outcomes, model-selection quality, portfolio correlations, and aggregate risk.
+6. Evaluate the final holdout **without repeatedly tuning to its results**, then compare findings against later prospective paper-trading observations.
 
-El histórico disponible depende del listado del contrato y de la temporalidad. El programa no debe inventar velas para completar una solicitud.
+Historical coverage depends on when the instrument started trading and on the requested interval. Missing candles must not be fabricated to satisfy a requested sample size.
 
-## Diseño técnico
+## System architecture
 
-```text
-                       Mercado histórico / DEMO / Binance PAPER
-                                      │
-                               Investigación
-                     ┌────────────────┼───────────────────┐
-                     │                │                   │
-                    PPO       Indicadores          Programación
-                              paramétricos           simbólica
-                     └────────────────┼───────────────────┘
-                                      │
-                             TRAIN / OOS / Robustez
-                                      │
-                          Evaluadora de resultados
-                                      │
-                            TOP / SHADOW / gestora
-                                      │
-                        Replay PAPER / contrafactual
-                                      │
-                            Registro y diagnósticos
-```
+~~~text
+                   Historical data / Synthetic Demo / Binance Paper
+                                        |
+                                  Research engine
+                     +------------------+------------------+
+                     |                  |                  |
+                  PPO policies    Parametric signals   Symbolic expressions
+                     +------------------+------------------+
+                                        |
+                              TRAIN / OOS / robustness
+                                        |
+                               Outcome evaluation
+                                        |
+                             TOP / SHADOW / manager
+                                        |
+                         Paper replay / counterfactuals
+                                        |
+                           Storage and diagnostics
+~~~
 
-La implementación principal reside en `laboratory.py`, `neural.py`, `indicators.py`, `symbolic.py`, `evaluator.py`, `manager.py` y `storage_v5.py`. Más detalles en [Arquitectura](docs/ARQUITECTURA.md).
+Core modules include `laboratory.py`, `neural.py`, `indicators.py`, `symbolic.py`, `evaluator.py`, `manager.py`, and `storage_v5.py`. See [Architecture](docs/ARCHITECTURE.md).
 
-## Documentación
+## Documentation
 
-- [Arquitectura del sistema](docs/ARQUITECTURA.md)
-- [Metodología y límites de validación](docs/METODOLOGIA.md)
-- [Configuración y temporalidades](docs/CONFIGURACION.md)
-- [Política de seguridad y divulgación](SECURITY.md)
-- [Colaboración y pruebas](CONTRIBUTING.md)
+- [System architecture](docs/ARCHITECTURE.md)
+- [Research methodology and validation limitations](docs/METHODOLOGY.md)
+- [Configuration and timeframes](docs/CONFIGURATION.md)
+- [Security and responsible reporting](SECURITY.md)
+- [Contributing and testing](CONTRIBUTING.md)
 
-## Pruebas
+## Tests
 
-```bash
+~~~bash
 python -m pip install pytest
 python -m pytest -q tests
-```
+~~~
 
-La batería local usada para preparar 1.0.0 terminó con **166 pruebas correctas**. Ese resultado valida rutas cubiertas por pruebas; no demuestra rentabilidad ni ausencia de fallos en todos los entornos.
+The local test suite run while preparing the 1.0.0 release reported **166 passing tests**. Coverage of selected code paths does not establish profitability, performance under all market conditions, or freedom from defects. The repository also includes a GitHub Actions workflow for Python 3.11 and 3.12.
 
-## Seguridad, datos y privacidad
+## Data protection and operational safety
 
-Los históricos descargados, los estados de laboratorio, los logs y los archivos `.env` son locales. **No incluyas `data/`, `logs/`, SQLite ni credenciales en commits o incidencias públicas**. Estas rutas están excluidas en `.gitignore`.
+Historical downloads, laboratory state, logs, SQLite databases, and local `.env` files should remain on your machine. **Do not commit credentials, account snapshots, local databases, or research logs.** The `.gitignore` file excludes common local data and environment paths, but always review staged files before publishing.
 
-## Estado del proyecto
+The dashboard is intended for local use. Do not expose it directly to the public internet without authentication, access controls, and an appropriate security review.
 
-**Versión 1.0.0.** Plataforma de investigación y simulación. Los backtests y replay sobre OHLCV no reproducen todos los costes y condiciones de ejecución reales. No se ha demostrado una ventaja rentable y persistente en mercados futuros.
+## Project status and licensing
 
-No se ha incluido una licencia de distribución o reutilización; corresponde al titular del repositorio decidirla antes de habilitar contribuciones o reutilización de terceros.
+**Version:** 1.0.0 · **Status:** research and paper simulation
+
+OHLCV replay cannot fully reproduce order-book liquidity, slippage, rejection, and live execution behavior. A durable, profitable out-of-sample advantage has **not** been demonstrated.
+
+**License:** No open-source license has been granted at this stage. Source visibility does not, by itself, authorize reuse, modification, or redistribution.

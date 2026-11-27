@@ -1,15 +1,23 @@
-# Seguridad
+# Security Policy
 
-## Publicación responsable
+## Responsible disclosure
 
-Neural League es un entorno de investigación local. No publiques credenciales, tokens, directorios de usuario, bases de operaciones PAPER, snapshots de cuenta ni históricos personales en incidencias o commits.
+Neural League is designed for local quantitative research and simulated trading. Do not publish exchange credentials, API tokens, user directories, account snapshots, paper-trading databases, research history, or personal information in issues, commits, or screenshots.
 
-Los directorios `data/` y `logs/`, además de `.env`, SQLite y entornos virtuales, están excluidos del repositorio. Para compartir un error, adjunta un fragmento mínimo anonimizado, nunca bases completas.
+Local `data/`, `logs/`, `.env`, SQLite files, and Python virtual environments are excluded by `.gitignore`. This is a precaution, not a substitute for checking every file before committing.
 
-## Reporte de vulnerabilidades
+When reporting a defect, share a minimal anonymized reproduction rather than a complete database or private dataset.
 
-Utiliza preferiblemente la sección **Security → Report a vulnerability** del repositorio si está habilitada. Si no está disponible, contacta al mantenedor por un canal privado antes de publicar detalles que permitan explotación.
+## Reporting vulnerabilities
 
-## Alcance
+Use the repository's **Security → Report a vulnerability** feature if enabled. Otherwise, contact the repository maintainer privately before disclosing details that could be exploited.
 
-El software está orientado a PAPER y laboratorio. No introduzcas credenciales con capacidad de trading ni expongas el dashboard a internet sin un diseño adicional de autenticación y controles de seguridad.
+## Supported scope
+
+This software is intended for paper simulation and historical experimentation. It is **not** a validated live-order execution product. Do not supply exchange credentials with trading privileges.
+
+The dashboard is intended to run locally. Do not expose it to the public internet without an appropriate authentication, authorization, network, and security design.
+
+## Risk statement
+
+Statistical overfitting, future-information leakage, model-selection bias, simulated execution assumptions, and dependency vulnerabilities can undermine research results. Code review and passing tests do not eliminate those risks.
